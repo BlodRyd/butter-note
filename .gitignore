@@ -1,0 +1,4 @@
+telegram-bot/config.json
+telegram-bot/leads.json
+telegram-bot/users_state.json
+telegram-bot/__pycache__/

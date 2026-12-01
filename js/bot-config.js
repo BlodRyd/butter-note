@@ -10,7 +10,7 @@
    ========================================================================== */
 
 window.BUTTER_NOTE_BOT = {
-  telegramUsername: '',
+  telegramUsername: 'ButterNoteSPB_bot',
   fallbackChannelUrl: 'https://t.me/butterNoteSPB',
   botDisplayName: 'Butter Note · Арома-сомелье',
   unisenderReferenceUrl: 'https://www.unisender.com/ru/features/chat-bot/'

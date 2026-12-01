@@ -275,6 +275,41 @@ class TelegramGateway:
             except Exception:
                 pass
 
+    def configure_bot_profile(self) -> None:
+        """Сбрасывает старый webhook и настраивает меню команд и описание профиля в Telegram."""
+        try:
+            self._post_json("deleteWebhook", {"drop_pending_updates": False})
+        except Exception:
+            pass
+        commands = [
+            {"command": "start", "description": "Главное меню Арома-сомелье"},
+            {"command": "quest", "description": "Квест: подобрать рецепт за 1 минуту"},
+            {"command": "guide", "description": "Забрать бесплатный гид по комнатам"},
+            {"command": "tripwire", "description": "Сет-знакомство «Первая нота» (490 ₽)"},
+            {"command": "schedule", "description": "Афиша и запись на мастер-класс в СПб"},
+            {"command": "cert", "description": "Подарочные сертификаты и корпоративы"},
+            {"command": "faq", "description": "Вопросы, аллергии и адрес студии"},
+            {"command": "my_tags", "description": "Мои теги и переменные (логика Unisender)"},
+            {"command": "test_trigger", "description": "Проверить 24-часовой триггер дожима"},
+        ]
+        try:
+            self._post_json("setMyCommands", {"commands": commands})
+            self._post_json(
+                "setMyShortDescription",
+                {"short_description": "Арома-сомелье Butter Note («Нота Масла») в Санкт-Петербурге. Собери свой диффузор 100 мл!"},
+            )
+            self._post_json(
+                "setMyDescription",
+                {
+                    "description": (
+                        "Привет! Я помогу тебе за 60 секунд подобрать авторский рецепт диффузора для дома, "
+                        "подарю бесплатный гид по комнатам, расскажу про сет-знакомство за 490 ₽ и запишу на мастер-класс в СПб."
+                    )
+                },
+            )
+        except Exception as exc:
+            print("Предупреждение при настройке профиля бота:", exc)
+
 
 class ButterNoteBotEngine:
     """Ядро сценариев и 6 веток чат-бота Butter Note."""
@@ -647,17 +682,82 @@ class ButterNoteBotEngine:
         ]
         self.sender.send_message(chat_id, answers.get(topic, answers["address"]), kb)
 
+    # --- Вспомогательные команды для демонстрации логики Unisender ---
+    def branch_my_tags(self, chat_id: int) -> None:
+        u = self.store.get(chat_id)
+        tags_str = ", ".join(u["tags"]) if u["tags"] else "пока нет тегов"
+        if u["vars"]:
+            vars_lines = "\n".join(f"• <code>{k}</code>: {v}" for k, v in u["vars"].items())
+        else:
+            vars_lines = "• переменных пока нет"
+        has_order = "#заявка_мк" in u["tags"] or "#заявка_оформлена" in u["tags"]
+        queue_state = "Остановлен (заявка уже оформлена)" if has_order else "Ожидает паузу 24 ч"
+        text = (
+            "<b>Карточка контакта (логика Unisender)</b>\n\n"
+            f"<b>Теги сегментации:</b>\n{tags_str}\n\n"
+            f"<b>Переменные:</b>\n{vars_lines}\n\n"
+            f"<b>Отложенный триггер 24 ч:</b> {queue_state}"
+        )
+        self.sender.send_message(
+            chat_id,
+            text,
+            [
+                [{"text": "Проверить триггер сейчас (/test_trigger)", "callback_data": "demo:test_trigger"}],
+                [{"text": "В главное меню", "callback_data": "branch:menu"}],
+            ],
+        )
+
+    def branch_test_trigger(self, chat_id: int) -> None:
+        u = self.store.get(chat_id)
+        has_order = "#заявка_мк" in u["tags"] or "#заявка_оформлена" in u["tags"]
+        if has_order:
+            self.sender.send_message(
+                chat_id,
+                "<i>[Логика Unisender]</i> У тебя уже есть тег заявки (<code>#заявка_мк</code> или <code>#заявка_оформлена</code>) — "
+                "отложенный триггер через 24 часа <b>остановлен</b> и не беспокоит повторно.",
+                [[{"text": "Посмотреть карточку (/my_tags)", "callback_data": "demo:my_tags"}], [{"text": "В главное меню", "callback_data": "branch:menu"}]],
+            )
+            return
+        u["followup_sent"] = False
+        self.run_conditional_followup(chat_id)
+
     # --- Диспетчер входящих событий ---
     def handle_text(self, chat_id: int, text: str) -> None:
         clean = (text or "").strip()
-        if clean.startswith("/start"):
+        cmd_word = clean.split()[0].split("@")[0].lower() if clean else ""
+
+        if cmd_word == "/start":
             parts = clean.split(maxsplit=1)
             trigger = parts[1].strip() if len(parts) > 1 else ""
             self.send_welcome(chat_id, trigger)
             return
 
-        if clean.lower() in ("/menu", "меню", "старт", "начать"):
+        if cmd_word in ("/menu", "меню", "старт", "начать"):
             self.send_welcome(chat_id, "")
+            return
+        if cmd_word == "/quest":
+            self.branch_quest_start(chat_id)
+            return
+        if cmd_word == "/guide":
+            self.branch_lead_magnet(chat_id)
+            return
+        if cmd_word == "/tripwire":
+            self.branch_tripwire(chat_id)
+            return
+        if cmd_word == "/schedule":
+            self.branch_schedule(chat_id)
+            return
+        if cmd_word == "/cert":
+            self.branch_cert(chat_id)
+            return
+        if cmd_word == "/faq":
+            self.branch_faq(chat_id)
+            return
+        if cmd_word == "/my_tags":
+            self.branch_my_tags(chat_id)
+            return
+        if cmd_word == "/test_trigger":
+            self.branch_test_trigger(chat_id)
             return
 
         u = self.store.get(chat_id)
@@ -725,6 +825,11 @@ class ButterNoteBotEngine:
             self.branch_cert_detail(chat_id, parts[1])
         elif cmd == "faq":
             self.branch_faq_answer(chat_id, parts[1])
+        elif cmd == "demo":
+            if parts[1] == "my_tags":
+                self.branch_my_tags(chat_id)
+            elif parts[1] == "test_trigger":
+                self.branch_test_trigger(chat_id)
 
 
 # ==========================================================================
@@ -804,10 +909,16 @@ def run_selftest() -> None:
     engine.handle_text(105, "15 человек, HR@company.ru")
     assert "#заявка_оформлена" in engine.store.get(105)["tags"]
 
-    # 7. Branch 6: FAQ & Deep-link triggers
+    # 7. Branch 6: FAQ & Deep-link triggers & slash shortcuts
     engine.handle_callback(106, "branch:faq")
     engine.handle_callback(106, "faq:allergy")
     assert "#изучал_faq" in engine.store.get(106)["tags"]
+
+    engine.handle_text(107, "/quest")
+    assert "#начал_квест" in engine.store.get(107)["tags"]
+    engine.handle_text(107, "/my_tags")
+    engine.handle_text(107, "/test_trigger")
+    assert "#отправлен_триггер_24ч" in engine.store.get(107)["tags"]
 
     print(f"SELFTEST PASSED: 6 branches + 9 graphic checks + {len(mock.events)} bot events verified cleanly!")
 
@@ -829,8 +940,9 @@ def main() -> None:
         sys.exit(1)
 
     gw = TelegramGateway(token)
+    gw.configure_bot_profile()
     engine = ButterNoteBotEngine(gw, cfg, persist=True)
-    print("Butter Note Telegram Bot запущен (long polling). Нажмите Ctrl+C для остановки.")
+    print(f"Butter Note Telegram Bot (@{cfg.get('bot_username', 'ButterNoteSPB_bot')}) запущен (long polling). Нажмите Ctrl+C для остановки.")
 
     offset = 0
     while True:
