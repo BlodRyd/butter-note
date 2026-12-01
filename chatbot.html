@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -79,7 +79,7 @@
         <div class="section-head">
           <span class="eyebrow">Живое тестирование на сайте</span>
           <h2>Протестируй все 6 веток и триггеры бота прямо здесь</h2>
-          <p class="lead-text">Переключай точки входа (`?start=...`), нажимай кнопки внутри экрана Telegram и наблюдай справа, как бот присваивает теги и переменные по логике Unisender.</p>
+          <p class="lead-text">Переключай точки входа (<code>?start=...</code>), нажимай кнопки внутри экрана Telegram и наблюдай справа, как бот присваивает теги и переменные по логике Unisender.</p>
         </div>
 
         <div id="botTriggerPills" class="filter-pills" role="group" aria-label="Точки входа в чат-бот">
@@ -172,7 +172,7 @@
             <div>
               <span class="card-tag">01 · Триггер</span>
               <h3>Точки входа</h3>
-              <p>Переход по ссылке с сайта (`site_hero`, `quest`, `tripwire`), кнопка в группе ВК или QR-код на флаере в кофейнях СПб.</p>
+              <p>Переход по ссылке с сайта (<code>site_hero</code>, <code>quest</code>, <code>tripwire</code>), кнопка в группе ВК или QR-код на флаере в кофейнях СПб.</p>
             </div>
           </article>
 
@@ -188,7 +188,7 @@
             <div>
               <span class="card-tag">03 · Блоки действий</span>
               <h3>Теги и переменные</h3>
-              <p>Бот сохраняет выбранную коллекцию (`#ягодный_вечер`), комнату, формат МК, дату и передаёт заявку менеджеру.</p>
+              <p>Бот сохраняет выбранную коллекцию (<code>#ягодный_вечер</code>), комнату, формат МК, дату и передаёт заявку менеджеру.</p>
             </div>
           </article>
 
@@ -196,7 +196,7 @@
             <div>
               <span class="card-tag">04 · Блок логики</span>
               <h3>Триггер через 24 ч</h3>
-              <p>После паузы система проверяет наличие тега `#заявка_мк`. Если записи ещё нет — отправляет напоминание о трипвайере за <span data-price="tripwire">490 ₽</span>.</p>
+              <p>После паузы система проверяет наличие тега <code>#заявка_мк</code>. Если записи ещё нет — отправляет напоминание о трипвайере за <span data-price="tripwire">490 ₽</span>.</p>
             </div>
           </article>
         </div>
@@ -212,17 +212,24 @@
           <p class="lead-text">Все карточки выполнены в единой палитре Butter Note и автоматически отправляются ботом в нужной ветке.</p>
         </div>
 
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-media">
+        <!-- Главная приветственная карточка (1 из 7) -->
+        <article class="card" style="margin-bottom:26px;">
+          <div class="split-feature" style="align-items:center;">
+            <div class="card-media card-media--wide" style="margin-bottom:0;">
               <img src="images/bot-welcome-butter-note.jpg" alt="Приветственная карточка Telegram-бота Арома-сомелье Butter Note" title="Приветствие бота">
             </div>
-            <h3>Приветствие и навигация</h3>
-            <p>Открывает диалог после команды <code>/start</code> и знакомит с 6 сценариями.</p>
-          </article>
+            <div>
+              <span class="card-tag card-tag--bordeaux">Карточка 1 · Вход в воронку</span>
+              <h3>Приветствие и навигация</h3>
+              <p>Открывает диалог сразу после команды <code>/start</code> с сайта или из соцсетей и предлагает 6 веток сценария на выбор.</p>
+            </div>
+          </div>
+        </article>
 
+        <!-- Остальные 6 карточек (квест, трипвайер, лид-магнит) -->
+        <div class="grid-3">
           <article class="card">
-            <div class="card-media">
+            <div class="card-media card-media--wide">
               <img src="images/bot-quest-berry.jpg" alt="Карточка результата квеста Ягодный вечер" title="Рецепт Ягодный вечер">
             </div>
             <h3>Квест: «Ягодный вечер»</h3>
@@ -230,7 +237,7 @@
           </article>
 
           <article class="card">
-            <div class="card-media">
+            <div class="card-media card-media--wide">
               <img src="images/bot-quest-spice.jpg" alt="Карточка результата квеста Корица и дым" title="Рецепт Корица и дым">
             </div>
             <h3>Квест: «Корица и дым»</h3>
@@ -238,7 +245,7 @@
           </article>
 
           <article class="card">
-            <div class="card-media">
+            <div class="card-media card-media--wide">
               <img src="images/bot-quest-floral.jpg" alt="Карточка результата квеста Голубая гортензия" title="Рецепт Голубая гортензия">
             </div>
             <h3>Квест: «Голубая гортензия»</h3>
@@ -246,7 +253,7 @@
           </article>
 
           <article class="card">
-            <div class="card-media">
+            <div class="card-media card-media--wide">
               <img src="images/bot-quest-cream.jpg" alt="Карточка результата квеста Сливочная тишина" title="Рецепт Сливочная тишина">
             </div>
             <h3>Квест: «Сливочная тишина»</h3>
@@ -254,11 +261,19 @@
           </article>
 
           <article class="card">
-            <div class="card-media">
+            <div class="card-media card-media--wide">
               <img src="images/bot-tripwire-first-note.jpg" alt="Графическая карточка трипвайера Первая нота за 490 ₽" title="Трипвайер Первая нота">
             </div>
-            <h3>Трипвайер и лид-магнит</h3>
-            <p>Карточки для <a href="images/bot-lead-magnet-guide.jpg" target="_blank" rel="noopener noreferrer">выдачи гида</a> и заказа сета за <span data-price="tripwire">490 ₽</span>.</p>
+            <h3>Трипвайер «Первая нота»</h3>
+            <p>Стартовый сет из 3 пробников с 100% депозитом на МК за <span data-price="tripwire">490 ₽</span>.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-media card-media--wide">
+              <img src="images/bot-lead-magnet-guide.jpg" alt="Графическая карточка бесплатного гайда по ароматам для каждой комнаты" title="Лид-магнит гид для дома">
+            </div>
+            <h3>Лид-магнит: гид по комнатам</h3>
+            <p>Выдаётся в Ветке 2 вместе с файлом <code>butter-note-aroma-guide.txt</code>.</p>
           </article>
         </div>
       </div>

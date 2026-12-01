@@ -2667,6 +2667,10 @@ html.motion-ready [data-reveal].is-revealed {
   gap: 4px;
 }
 
+.card-media--wide img {
+  aspect-ratio: 16 / 9;
+}
+
 /* Плавающий виджет-лаунчер бота (справа внизу, не мешает cookie-баннеру слева) */
 .tg-bot-fab {
   position: fixed;
