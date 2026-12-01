@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -30,6 +30,7 @@
         <a href="masterclasses.html" class="nav-link">Мастер-классы</a>
         <a href="aroma-guide.html" class="nav-link">Гид по ароматам</a>
         <a href="gifts-events.html" class="nav-link" aria-current="page">Подарки и события</a>
+        <a href="chatbot.html" class="nav-link">Чат-бот</a>
         <a href="about.html" class="nav-link">О студии</a>
       </nav>
 
@@ -49,6 +50,7 @@
         <a href="masterclasses.html" class="nav-link">Мастер-классы</a>
         <a href="aroma-guide.html" class="nav-link">Гид по ароматам</a>
         <a href="gifts-events.html" class="nav-link" aria-current="page">Подарки и события</a>
+        <a href="chatbot.html" class="nav-link">Чат-бот</a>
         <a href="about.html" class="nav-link">О студии</a>
       </div>
       <button type="button" class="btn btn--primary" style="width:100%;" data-open-booking data-booking-format="cert_from">Оформить подарок или событие</button>
@@ -226,6 +228,7 @@
             <li><a href="masterclasses.html">Мастер-классы и афиша</a></li>
             <li><a href="aroma-guide.html">Гид по ароматам</a></li>
             <li><a href="gifts-events.html">Подарки и события</a></li>
+            <li><a href="chatbot.html">Telegram-бот «Арома-сомелье»</a></li>
             <li><a href="about.html">О студии и контакты</a></li>
             <li><a href="privacy.html">Политика конфиденциальности</a></li>
           </ul>
@@ -319,7 +322,15 @@
     </div>
   </aside>
 
+  <a href="chatbot.html?start=cert" class="tg-bot-fab" data-bot-trigger="cert" aria-label="Открыть Telegram-бота Butter Note">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M21 3L2 10.5L9 13.2L17.5 6.8L11.2 14.5L11.1 20L14.5 16.5L18.5 19.5L21 3Z" fill="currentColor"/>
+    </svg>
+    <span>Чат-бот Butter Note</span>
+  </a>
+
   <script src="js/prices-config.js"></script>
-  <script src="js/main.js?v=3"></script>
+  <script src="js/bot-config.js"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>

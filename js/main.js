@@ -1088,6 +1088,32 @@
     });
   }
 
+  function initBotLauncherLinks() {
+    var cfg = window.BUTTER_NOTE_BOT || {};
+    var triggers = document.querySelectorAll('[data-bot-trigger]');
+    if (cfg.telegramUsername) {
+      triggers.forEach(function (el) {
+        var trig = el.getAttribute('data-bot-trigger') || 'site_hero';
+        el.href = 'https://t.me/' + cfg.telegramUsername + '?start=' + encodeURIComponent(trig);
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      });
+    }
+
+    var fab = document.querySelector('.tg-bot-fab');
+    var banner = document.getElementById('cookieBanner');
+    if (fab && banner) {
+      function syncFab() {
+        fab.style.display = banner.hidden ? '' : 'none';
+      }
+      syncFab();
+      ['cookieAcceptAll', 'cookieSaveChoice'].forEach(function (btnId) {
+        var b = document.getElementById(btnId);
+        if (b) b.addEventListener('click', function () { window.setTimeout(syncFab, 10); });
+      });
+    }
+  }
+
   /* ------------------------------------------------------------------------
      INIT
      ------------------------------------------------------------------------ */
@@ -1111,5 +1137,6 @@
     initHeroParallax();
     initInfographicMotion();
     initCursorAuraAndTilt();
+    initBotLauncherLinks();
   });
 })();

@@ -1,0 +1,7 @@
+{
+  "bot_token": "ВСТАВЬТЕ_СЮДА_ТОКЕН_ОТ_BOTFATHER",
+  "bot_username": "ButterNoteSPB_bot",
+  "admin_chat_id": "",
+  "trigger_delay_seconds": 86400,
+  "site_url": "https://blodryd.github.io/butter-note/"
+}

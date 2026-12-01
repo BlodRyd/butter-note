@@ -2425,3 +2425,290 @@ html.motion-ready [data-reveal].is-revealed {
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   TELEGRAM-БОТ: СТРАНИЦА СИМУЛЯТОРА И ПЛАВАЮЩИЙ ВИДЖЕТ
+   ========================================================================== */
+.tg-demo-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.tg-phone {
+  background: #17212B;
+  color: #F5F5F5;
+  border-radius: 26px;
+  border: 6px solid var(--espresso);
+  box-shadow: var(--shadow-dark);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-ui);
+}
+
+.tg-phone-head {
+  background: #232E3C;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tg-avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.tg-status {
+  font-size: 0.85rem;
+  color: #8DA8C2;
+}
+
+.tg-reset-btn {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4EBC1;
+  border: 1px solid rgba(244, 235, 193, 0.25);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tg-reset-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tg-chat-log {
+  padding: 18px;
+  min-height: 330px;
+  max-height: 430px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: radial-gradient(circle at 20% 20%, rgba(169, 191, 217, 0.08) 0%, transparent 45%), #0E1621;
+}
+
+.tg-msg {
+  display: flex;
+}
+
+.tg-msg--user {
+  justify-content: flex-end;
+}
+
+.tg-msg--bot {
+  justify-content: flex-start;
+}
+
+.tg-bubble {
+  max-width: 88%;
+  padding: 12px 15px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  line-height: 1.48;
+  position: relative;
+}
+
+.tg-msg--bot .tg-bubble {
+  background: #182533;
+  border-bottom-left-radius: 4px;
+  color: #EFF3F7;
+}
+
+.tg-msg--user .tg-bubble {
+  background: var(--bordeaux);
+  border-bottom-right-radius: 4px;
+  color: #FBF7EE;
+}
+
+.tg-photo {
+  border-radius: 10px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.tg-doc-btn {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.tg-time {
+  display: block;
+  text-align: right;
+  font-size: 0.75rem;
+  opacity: 0.65;
+  margin-top: 6px;
+}
+
+.tg-inline-kb {
+  background: #17212B;
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tg-kb-row {
+  display: flex;
+  gap: 6px;
+}
+
+.tg-kb-btn {
+  flex: 1 1 0;
+  text-align: center;
+  background: #2B3949;
+  color: #EBF2F8;
+  border: 1px solid rgba(169, 191, 217, 0.25);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tg-kb-btn:hover {
+  background: #37495E;
+  color: #fff;
+}
+
+.tg-input-bar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #232E3C;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tg-input {
+  flex: 1;
+  min-width: 0;
+  background: #17212B;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-pill);
+  padding: 10px 16px;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+}
+
+.tg-send-btn {
+  background: var(--dusty-blue);
+  color: var(--espresso);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 18px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.unisender-inspector {
+  background: #fff;
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.insp-block {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-warm);
+}
+
+.insp-label {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.insp-value {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.insp-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.insp-tag {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--dusty-blue-soft);
+  color: var(--espresso);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.insp-vars-box {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  display: grid;
+  gap: 4px;
+}
+
+/* Плавающий виджет-лаунчер бота (справа внизу, не мешает cookie-баннеру слева) */
+.tg-bot-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--espresso);
+  color: var(--cream);
+  border: 1.5px solid var(--dusty-blue);
+  border-radius: var(--radius-pill);
+  padding: 11px 18px;
+  box-shadow: var(--shadow-dark);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.tg-bot-fab:hover {
+  transform: translateY(-3px);
+  background: var(--bordeaux);
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .tg-demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .tg-bot-fab {
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+  }
+  .tg-kb-row {
+    flex-direction: column;
+  }
+}
